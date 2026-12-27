@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vasudev Varshney</title>
+<meta name="description" content="Vasudev Varshney builds compilers, AI agents and simulations. Projects, skills, hackathons and LeetCode.">
+<link rel="canonical" href="https://vasudevcodereaper.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vasudevcodereaper.github.io/">
+<meta property="og:title" content="Vasudev Varshney">
+<meta property="og:description" content="I build compilers, AI agents and simulations. Projects that run in your browser, a map of my skills, hackathons and LeetCode.">
+<meta property="og:image" content="https://vasudevcodereaper.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Vasudev Varshney crossing a bright blue star">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04100f">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&family=JetBrains+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.className = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'js calm' : 'js move';</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to my work</a>
+
+<header class="bar" id="bar">
+  <a class="me" href="#top" tabindex="-1">Vasudev Varshney</a>
+  <nav aria-label="On this page"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#results">Results</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="stage" id="stage">
+    <div class="sky" aria-hidden="true"><canvas id="star"></canvas><img class="sun" id="sun" alt="" width="1500" height="1500"></div>
+    <div class="front">
+      <h1 class="name" id="name"><span class="ln"><span class="w">Vasudev</span></span> <span class="ln"><span class="w">Varshney</span></span></h1>
+      <div class="intro" id="intro">
+        <p>I build compilers, AI agents and simulations, and I compete: two hackathon finals and Guardian rank on LeetCode.</p>
+        <p class="go"><a class="btn" href="#work">See my work</a><a class="btn line" href="https://github.com/VasudevCodeReaper">GitHub</a></p>
+      </div>
+      <figure class="light" id="lightFig">
+        <canvas id="light" role="img" aria-label="Brightness of the star L 98-59 over three and a half hours. It dims by 0.15 percent while a planet passes in front."></canvas>
+        <figcaption>Real light from the star L 98-59, recorded by NASA’s TESS. The dip is a planet passing. My project ExoDetect picks it out.</figcaption>
+      </figure>
+    </div>
+    <div class="flip" id="flip" aria-hidden="true"><div class="name"><span class="ln"><span class="w">Vasudev</span></span> <span class="ln"><span class="w">Varshney</span></span></div></div>
+    <i class="planet" id="planet" aria-hidden="true"><canvas width="220" height="220"></canvas><canvas width="220" height="220"></canvas></i>
+    <p class="say" id="say">Learning and coding is what I do. In 2026 that meant writing a programming language, rebuilding git, sending text through the air as sound, and finding a planet in NASA data.</p>
+  </div>
+</section>
+
+<section class="sheet work" id="work" aria-labelledby="work-h">
+  <div class="wrap head">
+    <h2 id="work-h">Selected work</h2>
+    <p>Go ahead and press things. The compiler, the planet search, the modem and the orbits all run right here in your browser.</p>
+  </div>
+
+  <div class="stack">
+    <article class="panel p-hell" id="p-hell"><div class="in">
+      <div class="txt">
+        <h3>HELL++</h3>
+        <p class="lead">A typed language for tensors, with its own compiler written in C++17 and no machine learning framework underneath. It checks every matrix shape before anything runs, then trains with reverse-mode autodiff.</p>
+        <p class="also">The picture shows it learning XOR, with the real weights my compiler printed along the way. Press Run to start it yourself.</p>
+        <p class="tech">C++17, CMake and a VS Code extension</p>
+        <p class="go"><a class="btn" href="https://hellplusplus.vercel.app/">Visit the site</a><a class="btn line" href="https://github.com/VasudevCodeReaper/hellplusplus" aria-label="HELL++ code on GitHub">Code</a></p>
+      </div>
+      <div class="vis">
+        <div class="ide">
+          <div class="ide-top"><i></i><i></i><i></i><span id="fileName">xor_mlp.hell</span><button type="button" class="chip" id="breakIt" aria-pressed="false">Break a shape</button><button type="button" class="chip hot" id="runIt">Run</button></div>
+          <pre class="code" id="code" tabindex="0" aria-label="Source of xor_mlp.hell">tensor x: f32[4, 2] = [[0, 0], [0, 1], [1, 0], [1, 1]]
+tensor target: f32[4, 1] = [[0], [1], [1], [0]]
+
+parameter w1: f32[2, 4] = xavier
+parameter b1: f32[1, 4] = zeros
+parameter w2: f32[4, 1] = xavier
+parameter b2: f32[1, 1] = zeros
+
+let hidden = tanh(x @ w1 + b1)
+let prediction = hidden @ w2 + b2
+let loss = mse(prediction, target)
+
+train loss epochs 2000 lr 0.1
+
+print prediction</pre>
+          <div class="term" id="term" role="log" aria-label="Compiler output" tabindex="0"><p class="c">hellc run xor_mlp.hell</p><p>Initial loss: 1.000128</p><p>Epoch 2000/2000  loss: 0.000000</p><p>prediction [4, 1]</p><p>  [0.000001]  [0.999999]  [0.999999]  [0.000002]</p></div>
+        </div>
+        <figure class="learn">
+          <canvas id="learn" role="img" aria-label="The network’s answer for every point between the four XOR examples, changing as it trains"></canvas>
+          <figcaption><canvas id="loss" role="img" aria-label="The loss falling from 1.000128 to 0.000001 over 400 epochs, on a logarithmic scale"></canvas><input type="range" id="epoch" min="0" max="1000" value="1000" aria-label="Epoch"><p><span>Epoch <output id="epochOut">400</output></span><span>Loss <output id="lossOut">0.000001</output></span></p></figcaption>
+        </figure>
+      </div>
+      <i class="shade" aria-hidden="true"></i>
+    </div></article>
+
+    <article class="panel p-claim" id="p-claim"><div class="in">
+      <div class="txt">
+        <h3>ClaimBack AI</h3>
+        <p class="won">Finalist at Azin Hack</p>
+        <p class="lead">Upload a receipt and it reads the details, checks the shop’s public refund policy and builds the claim for you. A supervised browser agent then takes on a stubborn demo support bot while you watch.</p>
+        <p class="also">Nothing is saved or sent until you approve it, and the app never files a refund by itself.</p>
+        <p class="tech">JavaScript, Gemini, TinyFish, Supabase and Vercel</p>
+        <p class="go"><a class="btn" href="https://claimbackai-delta.vercel.app">Open the app</a><a class="btn line" href="https://github.com/VasudevCodeReaper/Claim_Back_AI" aria-label="ClaimBack AI code on GitHub">Code</a></p>
+      </div>
+      <div class="vis">
+        <div class="browser" id="cbBrowser"><div class="ide-top"><i></i><i></i><i></i><span>claimbackai-delta.vercel.app</span></div><div class="view"><img id="cbPage" src="img/claimback.webp" width="1360" height="2572" loading="lazy" alt="ClaimBack’s claim form after checking a sample receipt for wireless earbuds: the details it read, the policy it found, and a claim that is ready to create"></div></div>
+        <div class="phone" id="cbPhone"><div class="view"><img id="cbPhoneImg" src="img/claimback-phone.webp" width="640" height="1984" loading="lazy" alt="The claim’s timeline on a phone: receipt verified, policy reviewed, evidence packet created, your decision is required"></div></div>
+        <p class="note">The real app, showing sample data.</p>
+      </div>
+      <i class="shade" aria-hidden="true"></i>
+    </div></article>
+
+    <article class="panel p-exo" id="p-exo"><div class="in">
+      <div class="txt">
+        <h3>ExoDetect</h3>
+        <p class="lead">Finds planets in starlight. It cleans a light curve from NASA’s TESS telescope, searches for dips that keep coming back, rules out the usual false alarms and scores what is left with a trained model.</p>
+        <p class="also">On L 98-59 it found a planet every <b>3.6912 days</b>. The published value is 3.6907.</p>
+        <p class="tech">Python, Astropy, scikit-learn and Streamlit</p>
+        <p class="go"><a class="btn" href="https://github.com/VasudevCodeReaper/ExoDetect" aria-label="ExoDetect code on GitHub">Code</a><button type="button" class="btn line" data-zoom="img/exodetect.webp" data-alt="The ExoDetect app after analysing L 98-59: exoplanet-like, 83 percent confidence, a period of 3.6912 days, and the folded light curve">See the app</button></p>
+      </div>
+      <div class="vis">
+        <figure class="fold">
+          <canvas id="fold" role="img" aria-label="Twenty-six days of brightness readings from one star, folded so that six dips land on top of each other"></canvas>
+          <figcaption><p id="foldText" aria-live="polite">26 days of light from one star. Fold it at the right length and six faint dips land on top of each other.</p>
+          <div class="dial"><label for="period">Fold every <output id="periodOut">3.69 days</output></label><input type="range" id="period" min="0" max="4000" value="2269"><button type="button" class="chip" id="unfold" aria-pressed="false">Unfold</button></div></figcaption>
+        </figure>
+      </div>
+      <i class="shade" aria-hidden="true"></i>
+    </div></article>
+
+    <article class="panel p-sonic" id="p-sonic"><div class="in">
+      <div class="txt">
+        <h3>SonicBoom</h3>
+        <p class="lead">A modem made of sound. It turns text into two tones, 1500 Hz for a 0 and 3000 Hz for a 1, plays them out loud, and rebuilds the message from a microphone on the other side.</p>
+        <p class="also">Every bit is sent three times, and a <span class="nb">CRC-32</span> check proves the message arrived in one piece.</p>
+        <p class="tech">Python, NumPy and sounddevice</p>
+        <p class="go"><a class="btn" href="https://github.com/VasudevCodeReaper/SonicBoom" aria-label="SonicBoom code on GitHub">Code</a></p>
+      </div>
+      <div class="vis">
+        <figure class="sono">
+          <canvas id="sono" role="img" aria-label="Spectrogram of the message: a bright mark at 1500 or 3000 hertz for every bit"></canvas>
+          <figcaption>
+            <form id="sendForm"><label for="msg">Your message</label><input id="msg" type="text" maxlength="16" value="HELLO" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="chip hot" id="send" type="submit" aria-pressed="false">Play it</button></form>
+            <p id="sonoText" aria-live="polite">5 letters become 280 tones and take 14 seconds.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <i class="shade" aria-hidden="true"></i>
+    </div></article>
+
+    <article class="panel p-sat" id="p-sat"><div class="in">
+      <div class="txt">
+        <h3>Satellite_Sim</h3>
+        <p class="won">Built for the National Space Hackathon</p>
+        <p class="lead">Predicts collisions in orbit. It flies every object with RK4 and the pull of Earth’s bulge, screens for close passes with a KD-tree, and answers through a FastAPI service.</p>
+        <p class="also">In its demo, two objects start 10 km apart and pass <b>1.6 metres</b> from each other 20 seconds later. It raises the alarm.</p>
+        <p class="tech">Python, NumPy, SciPy and FastAPI</p>
+        <p class="go"><a class="btn" href="https://github.com/VasudevCodeReaper/Satellite_Sim" aria-label="Satellite_Sim code on GitHub">Code</a></p>
+      </div>
+      <div class="vis">
+        <figure class="globe">
+          <canvas id="globe" role="img" aria-label="A turning globe with 160 objects in orbit. Lines appear between objects that pass close to each other."></canvas>
+          <figcaption><p><b id="passes">0</b> <span>passes within 150 km</span></p><p>160 made-up orbits, flown with the same equations. Drag to turn the Earth.</p></figcaption>
+        </figure>
+      </div>
+      <i class="shade" aria-hidden="true"></i>
+    </div></article>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="more-h">
+  <div class="wrap">
+    <h2 id="more-h">More projects</h2>
+    <ul class="cards">
+      <li class="card wide c-place"><a class="pic" href="https://placement-predictor-1-p2ry.onrender.com" tabindex="-1" aria-hidden="true"><img src="img/placement.webp" width="1000" height="723" loading="lazy" alt=""></a><div class="cap"><h3>Placement Predictor</h3><p>Estimates a student’s placement odds. It catches 94% of placed students, with 84% accuracy overall.</p><p class="tech">Python, XGBoost, Flask</p><p class="go"><a href="https://placement-predictor-1-p2ry.onrender.com" aria-label="Placement Predictor, live">Live</a><a href="https://github.com/VasudevCodeReaper/Placement_Predictor" aria-label="Placement Predictor, code">Code</a></p></div></li>
+      <li class="card c-word"><a class="pic" href="https://github.com/VasudevCodeReaper/Next-Word-Predictor" tabindex="-1" aria-hidden="true"><img src="img/next-word.webp" width="1000" height="760" loading="lazy" alt=""></a><div class="cap"><h3>Next Word Predictor</h3><p>An LSTM that has read Sherlock Holmes and offers to finish your sentence.</p><p class="tech">Python, Keras, Streamlit</p><p class="go"><a href="https://github.com/VasudevCodeReaper/Next-Word-Predictor" aria-label="Next Word Predictor, code">Code</a></p></div></li>
+      <li class="card c-git"><div class="pic" aria-hidden="true"><div class="tty" id="gitTty"><p class="c">mygit init</p><p>initialized empty MINIGIT repo.</p><p class="c">mygit add main.cpp</p><p>ADDED"main.cpp" TO STAGING.</p><p class="c">mygit commit "first commit"</p><p>Committed as 1.</p><p class="c">mygit log</p><p>Commit: 1</p><p>Message: first commit</p></div></div><div class="cap"><h3>mygit</h3><p>Git’s core from scratch in 236 lines: staging, snapshot commits, HEAD and a log.</p><p class="tech">C++17</p><p class="go"><a href="https://github.com/VasudevCodeReaper/mygit-CLI" aria-label="mygit, code">Code</a></p></div></li>
+      <li class="card wide c-heart"><a class="pic" href="https://github.com/VasudevCodeReaper/Heart_disease_predictor" tabindex="-1" aria-hidden="true"><img src="img/heart.webp" width="1000" height="1348" loading="lazy" alt=""></a><div class="cap"><h3>Heart Disease Predictor</h3><p>Five models behind one form, so you can switch between them and compare the answers.</p><p class="tech">Python, scikit-learn, XGBoost, Flask</p><p class="go"><a href="https://github.com/VasudevCodeReaper/Heart_disease_predictor" aria-label="Heart Disease Predictor, code">Code</a></p></div></li>
+      <li class="card wide c-game"><div class="pic" aria-hidden="true"><canvas id="game" width="640" height="400"></canvas></div><div class="cap"><h3>My first game</h3><p>A platformer with slimes, coins and a long way down.</p><p class="tech">Godot, GDScript</p><p class="go"><a href="https://github.com/VasudevCodeReaper/2d-adventure-game" aria-label="My first game, code">Code</a></p></div></li>
+      <li class="card c-nova" id="nova"><div class="pic" aria-hidden="true"><div class="keycap"><kbd>F8</kbd><svg viewBox="0 0 320 68"><path d="M0 34h320"/></svg><p class="ask"><span>“Nova,</span> <span>open</span> <span>calculator”</span></p><p class="reply">Opening calculator.</p></div></div><div class="cap"><h3>Nova</h3><p>A local voice assistant for Windows: speech is understood on the PC, not in the cloud. Hold F8, then speak, and it runs only the actions you allow.</p><p class="tech">Python, PowerShell, faster-whisper</p><p class="go"><a href="https://github.com/VasudevCodeReaper/nova-voice-assistant" aria-label="Nova, code">Code</a></p></div></li>
+      <li class="card c-counter"><div class="pic" aria-hidden="true"><canvas id="tries"></canvas><div class="found" id="found"><p>max_subarray([-1])</p><p class="res">expected -1, got 0</p></div><p class="tried" id="triesText">329 of 3,000 went wrong</p></div><div class="cap"><h3>CounterExample</h3><p>An agent skill that hunts for the smallest input that breaks your code. Built with JivGarg, who wrote most of it.</p><p class="tech">Python, MCP</p><p class="go"><a href="https://github.com/VasudevCodeReaper/CounterExample" aria-label="CounterExample, code">Code</a></p></div></li>
+      <li class="card wide c-cost"><a class="pic" href="https://insurance-charge-predictor-cfi3.onrender.com" tabindex="-1" aria-hidden="true"><img src="img/insurance.webp" width="1000" height="847" loading="lazy" alt=""></a><div class="cap"><h3>Insurance Charge Predictor</h3><p>Linear regression on medical insurance costs, explaining 80% of the variation.</p><p class="tech">Python, scikit-learn, Flask</p><p class="go"><a href="https://insurance-charge-predictor-cfi3.onrender.com" aria-label="Insurance Charge Predictor, live">Live</a><a href="https://github.com/VasudevCodeReaper/Insurance-Charge-Predictor" aria-label="Insurance Charge Predictor, code">Code</a></p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="skills" id="skills" aria-labelledby="skills-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="skills-h">Skills, mapped</h2>
+      <p>Every star is something I have used in a real project, and every constellation is one of those projects. Pick either one.</p>
+    </div>
+    <div class="atlas" id="atlas">
+      <div class="chips" id="chips" role="group" aria-label="Projects"></div>
+      <div class="chart" id="chart"></div>
+      <div class="about" id="about"></div>
+    </div>
+    <noscript><ul class="plain"><li>Languages: Python, C++, JavaScript, HTML and CSS, SQL, PowerShell, Godot</li><li>Compilers and systems: Lexers and parsers, Shape checking, Autodiff, CMake, Git internals, Command line, Testing</li><li>Signals and space: NumPy, SciPy, Signal processing, Error detection, Orbit simulation, KD-trees, Astropy</li><li>Machine learning: scikit-learn, XGBoost, Keras, pandas, Speech to text</li><li>Web and agents: Flask, FastAPI, Streamlit, Supabase, Gemini, Browser agents, Access rules, Vercel</li></ul></noscript>
+  </div>
+</section>
+
+<section class="results" id="results" aria-labelledby="hack-h">
+  <div class="wrap">
+    <h2 id="hack-h">Hackathons</h2>
+    <ul class="rows" id="rows">
+      <li class="top" style="--c:#c9ff65"><b>Azin Hack</b><span class="r">Finalist</span><span class="p">with ClaimBack AI</span></li>
+      <li class="top" style="--c:#ff9d7e"><b>Delhi AI Grind</b><span class="r">Finalist</span></li>
+      <li style="--c:#8fe9ee"><b>Smart India Hackathon</b><span class="r">Cleared the internal round</span></li>
+      <li style="--c:#f0dcb4"><b>National Space Hackathon</b><span class="r">Took part</span><span class="p">with Satellite_Sim</span></li>
+      <li style="--c:#a9b4ff"><b>IIIT Ideathon</b><span class="r">Took part</span></li>
+    </ul>
+
+    <div class="leet" id="leet" aria-labelledby="leet-h">
+      <div class="leet-top">
+        <div><h2 id="leet-h">LeetCode</h2><p id="leetLine">Guardian, in the top 1.01% of rated players. I have solved 581 problems, all but one in C++.</p></div>
+        <p class="big"><b id="rating">2,184</b> <span>contest rating</span></p>
+      </div>
+      <figure><div class="plot" id="plot"></div><figcaption id="leetPlace">My rating after each of 42 contests since October 2025. Best place so far: 400th, in Weekly Contest 533.</figcaption></figure>
+      <div class="leet-foot">
+        <div class="split" id="split"><p><b>76</b> hard</p><p><b>292</b> medium</p><p><b>213</b> easy</p></div>
+        <p class="go"><a class="btn line" href="https://leetcode.com/u/Vasudev_Varshney/">My profile</a></p>
+      </div>
+      <details><summary id="leetAll">All 42 contests as a table</summary><div class="tbl"><table id="tbl"><thead><tr><th>Date</th><th>Contest</th><th>Rating</th><th>Place</th><th>Solved</th></tr></thead><tbody></tbody></table></div></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="end" id="contact">
+  <div class="sky" aria-hidden="true"><canvas id="star2"></canvas><img class="sun" id="sun2" alt="" width="1500" height="1500"></div>
+  <div class="wrap">
+    <h2>Find me on</h2>
+    <ul class="links"><li><a href="https://github.com/VasudevCodeReaper">GitHub<small>VasudevCodeReaper</small></a></li><li><a href="https://www.linkedin.com/in/vasudev-varshney-444433316/">LinkedIn<small>vasudev-varshney</small></a></li><li><a href="https://leetcode.com/u/Vasudev_Varshney/">LeetCode<small>Vasudev_Varshney</small></a></li></ul>
+    <p class="fine" id="leetRead">LeetCode numbers read on 27 December 2026.</p>
+  </div>
+</footer>
+
+<script src="js/lib/gsap.min.js"></script>
+<script src="js/lib/ScrollTrigger.min.js"></script>
+<script src="js/lib/SplitText.min.js"></script>
+<script src="js/lib/lenis.min.js"></script>
+<script src="data/tess.js"></script>
+<script src="data/xor.js"></script>
+<script src="data/land.js"></script>
+<script src="data/level.js"></script>
+<script src="data/run.js"></script>
+<script src="data/leetcode.js"></script>
+<script src="data/skills.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/star.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/hell.js"></script>
+<script src="js/exo.js"></script>
+<script src="js/sonic.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/skills.js"></script>
+<script src="js/results.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>
