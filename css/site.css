@@ -224,7 +224,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border: 0; bo
 .cap > p:not(.tech, .go) { grid-column: 1 / -1; grid-row: 2; }
 .cap .go { gap: 4px 20px; margin: -10px 0; }
 .cap .go a, .p-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500; text-underline-offset: 5px; text-decoration-thickness: 1.5px; text-decoration-color: var(--aqua); }
-.c-place { --at: 96%; --p: #1c2b43; } .c-word { --at: 14%; --p: #fff; } .c-heart { --at: 1%; --p: #1f2d42; } .c-cost { --at: 97%; --p: #29c4fb; }
+.c-place { --at: 12%; --p: #f3f5f0; } .c-word { --at: 42%; --p: #ffc629; } .c-heart { --at: 10%; --p: #fffaf8; } .c-cost { --at: 0%; --p: #1b4dff; }
 .c-git { --p: linear-gradient(160deg, #3b2a12, #17110a); } .c-game { --p: #7ea6d8; } .c-nova { --p: radial-gradient(90% 120% at 50% 0, #6b2147, #2b0d20); } .c-counter { --p: linear-gradient(200deg, #0f5a43, #06281f); }
 .tty { position: absolute; inset: 0; display: grid; align-content: center; gap: 8px; padding: 0 clamp(20px, 3vw, 44px); font: 500 clamp(14px, 1.15vw, 17px)/1.45 var(--mono); color: #f2ddb9; white-space: nowrap; }
 .tty p { min-height: 1.45em; white-space: pre; } .tty .c { color: #fff; } .tty .typing::after { content: ""; display: inline-block; width: .55em; height: 1.05em; margin-left: 2px; vertical-align: -.16em; background: #ffb95e; }

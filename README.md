@@ -1,8 +1,10 @@
 # Vasudev Varshney, portfolio
 
-Live at https://vasudevcodereaper.github.io
+<a href="https://vasudevcodereaper.github.io"><img src="img/share.jpg" width="100%" alt="The name Vasudev Varshney, crossing a bright blue star"></a>
 
-A static site: plain HTML, CSS and JavaScript, no build step.
+**[See it live](https://vasudevcodereaper.github.io)**
+
+The star is drawn by your graphics card, the compiler runs in the page, and you can hear SonicBoom send a message. All of it is plain HTML, CSS and JavaScript, with no build step.
 
 ## See it locally
 
@@ -32,6 +34,7 @@ Push to `main`. GitHub Pages shows it within a few minutes; there is nothing to 
 | ExoDetect | NASA TESS light of L 98-59 (TIC 307210830, sector 2) after ExoDetect cleaned it | `data/tess.js`, `js/exo.js` |
 | SonicBoom | Its encoder and decoder, ported from Python | `js/sonic.js` |
 | Satellite_Sim | Its RK4 and J2 equations, ported from Python; the 160 orbits are made up | `js/globe.js`, `data/land.js` |
+| Placement, Next Word, Heart Disease, Insurance | Pictures of their pages; every model runs live at its own address, `vasudevcodereaper.github.io/<repository>/` | `img/placement.webp`, `img/next-word.webp`, `img/heart.webp`, `img/insurance.webp` |
 | My first game | The level and the physics read from the Godot project; one recorded run, found by a small search | `data/level.js`, `data/run.js`, `js/cards.js` |
 | The map of skills | Written for this page | `data/skills.js`, `js/skills.js` |
 | LeetCode | The public profile Vasudev_Varshney | `data/leetcode.js`, `js/results.js` |
